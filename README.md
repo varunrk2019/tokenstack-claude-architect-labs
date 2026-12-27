@@ -45,3 +45,9 @@ The steps for each lab are in `labs/NN/LAB.md`.
 ## What we checked
 
 All checks pass offline on Linux with Java 21 and Python 3.13. The `--live` steps have not been run, so we show no results for them. People, bookings and prices in the labs are made up.
+
+## License
+
+MIT, see [LICENSE](LICENSE). You can reuse the code if you keep the copyright notice.
+
+`mvnw` and `mvnw.cmd` come from Apache Maven Wrapper and stay under the Apache License 2.0.
