@@ -1,0 +1,632 @@
+[
+ {
+  "topic": "1.1",
+  "round": "Agents",
+  "title": "The library robot",
+  "question": "A library's assistant finds books and reserves them. The code always stops after five rounds. Some members need seven, so their books never get reserved. What should decide when the loop ends?",
+  "options": [
+   "The reason Claude gives for stopping",
+   "A limit of ten rounds",
+   "The word done in Claude's reply",
+   "Any reply that has text in it"
+  ],
+  "right": 0,
+  "why": "Go by the stop reason. End turn means Claude is finished. Keep a limit too, but only as a safety net. Ten just moves the wall.",
+  "whyNot": [
+   "",
+   "Moves the wall. Someone will need eleven.",
+   "Words are guesses. Claude may write done in the middle.",
+   "Claude can write text and still ask for a tool."
+  ],
+  "video": 2
+ },
+ {
+  "topic": "1.2",
+  "round": "Agents",
+  "title": "Helper three needs something",
+  "question": "A market study runs with one coordinator and four helpers. Helper three needs a number that helper one has just found. In the pattern the exam guide teaches, how does it get there?",
+  "options": [
+   "Helper one messages helper three",
+   "Helper three searches again",
+   "Through the coordinator",
+   "All helpers read one shared chat"
+  ],
+  "right": 2,
+  "why": "Through the coordinator. It sees everything, passes on only what's needed, and notices when something fails. If everybody talks to everybody, nobody has the full picture.",
+  "whyNot": [
+   "Nobody else sees that message, or its mistakes.",
+   "Pays twice, and may find another number.",
+   "",
+   "Helpers don't share a chat. Each has its own."
+  ],
+  "video": 5
+ },
+ {
+  "topic": "1.3",
+  "round": "Agents",
+  "title": "Which findings?",
+  "question": "A coordinator starts a helper with one sentence: summarise the findings. The helper writes back, which findings? Why?",
+  "options": [
+   "The helper has no permission to read",
+   "The helper started too early",
+   "The model is too small",
+   "It never saw the earlier conversation"
+  ],
+  "right": 3,
+  "why": "A helper starts with an empty page. It doesn't get the coordinator's chat. So put the findings, the goal and the format into the task itself.",
+  "whyNot": [
+   "It asked what to read. It wasn't refused.",
+   "Waiting longer wouldn't add the findings.",
+   "A bigger model would ask the same thing.",
+   ""
+  ],
+  "video": 5
+ },
+ {
+  "topic": "1.4",
+  "round": "Agents",
+  "title": "Customer unhappy, please help",
+  "question": "A bank's assistant can't solve a case and hands it to a person. That person can't see the chat. They get one line: customer unhappy, please help. What should the hand-over contain?",
+  "options": [
+   "The case, the amount and a suggested next step",
+   "A score for how angry the customer sounds",
+   "A link to the bank's full refund policy",
+   "The last message, word for word"
+  ],
+  "right": 0,
+  "why": "Everything needed to act without asking again. Who it is, the cause, the amount, what was tried, and what you suggest. Otherwise the customer starts from zero.",
+  "whyNot": [
+   "",
+   "Tells the person how it feels, not what to do.",
+   "The rules without the case.",
+   "One message is rarely the whole story."
+  ],
+  "video": 6
+ },
+ {
+  "topic": "1.5",
+  "round": "Agents",
+  "title": "Three kinds of dates",
+  "question": "A shipping assistant uses three tools. One returns dates as seconds since 1970. One writes the month first. One writes the day first. Claude mixes up deadlines. What fixes it for good?",
+  "options": [
+   "A line in the prompt: be careful with all dates",
+   "Asking Claude to check every date twice",
+   "One date format, made before Claude reads it",
+   "Use only the first tool"
+  ],
+  "right": 2,
+  "why": "Do it in code. A hook after the tool call can rewrite the result, the same way every time. Then there's nothing left to be careful about.",
+  "whyNot": [
+   "Careful still fails sometimes.",
+   "The second look sees the same unclear date.",
+   "",
+   "You'd lose two tools you need."
+  ],
+  "video": 6
+ },
+ {
+  "topic": "1.6",
+  "round": "Agents",
+  "title": "The stock count that's wrong",
+  "question": "A shop's stock count is wrong every night. Nobody knows why, and nobody has documented the system. How do you split up the work?",
+  "options": [
+   "Five fixed steps, planned today",
+   "Look first, then plan step by step",
+   "Ten helpers, all searching at once",
+   "One prompt with everything in it"
+  ],
+  "right": 1,
+  "why": "You can't plan steps for something you don't know yet. Look, learn, then decide. Fixed steps are great too, when the job is the same every time.",
+  "whyNot": [
+   "Step three may turn out to be pointless.",
+   "",
+   "Ten people searching, and no one knows for what.",
+   "Too much at once, and shallow everywhere."
+  ],
+  "video": 5
+ },
+ {
+  "topic": "1.7",
+  "round": "Agents",
+  "title": "Three files changed overnight",
+  "question": "Yesterday, Claude studied your payment code. Overnight, a colleague changed three files. You want to go on where you stopped. What's best?",
+  "options": [
+   "Continue the session and say nothing",
+   "Start again and study all the code",
+   "Paste the whole project into the chat",
+   "Continue, and name the three changed files"
+  ],
+  "right": 3,
+  "why": "Continue, and say what changed. Claude then rereads three files, not three hundred. If most of the code had changed, a fresh start with a short summary would be better.",
+  "whyNot": [
+   "Claude still believes yesterday's version.",
+   "Pays for the whole study again.",
+   "Fills the window with what it already knows.",
+   ""
+  ],
+  "video": 6
+ },
+ {
+  "topic": "1.7",
+  "round": "Agents",
+  "title": "Two ideas, one analysis",
+  "question": "Claude has just analysed your search page. You'd like to try two different redesigns, and neither should influence the other. What do you do?",
+  "options": [
+   "Try both in the same chat",
+   "Split the session into two copies",
+   "Ask for a mix of both",
+   "Analyse everything twice"
+  ],
+  "right": 1,
+  "why": "Split it. That's called a fork. Both copies know the analysis, and from there each goes its own way. But a fork copies the conversation, not your files. Give each its own branch.",
+  "whyNot": [
+   "The second idea will copy from the first.",
+   "",
+   "Then you never learn which was better.",
+   "Same result, double the cost."
+  ],
+  "video": 6
+ },
+ {
+  "topic": "2.1",
+  "round": "Tools",
+  "title": "It keeps creating reports",
+  "question": "A user writes, show me last week's report. Claude creates a new one. The tool descriptions are clear. But the system prompt says: for anything about reports, use create report. What do you change?",
+  "options": [
+   "That line in the system prompt",
+   "The names of all tools",
+   "The model",
+   "The number of tools"
+  ],
+  "right": 0,
+  "why": "The prompt is shouting louder than the description. The word report now pulls Claude to one tool, whatever the user wants. Remove the line, or say exactly when it applies.",
+  "whyNot": [
+   "",
+   "The names weren't the problem.",
+   "It would follow the same line.",
+   "The wrong pull stays."
+  ],
+  "video": 3
+ },
+ {
+  "topic": "2.2",
+  "round": "Tools",
+  "title": "Operation failed",
+  "question": "A parcel tool answers, operation failed. Claude tries again. And again. Five times, for a parcel number that doesn't exist. What should the tool return?",
+  "options": [
+   "Nothing, so that Claude moves on",
+   "An empty list, like for no results",
+   "What went wrong, and if a retry helps",
+   "A longer error code with a number"
+  ],
+  "right": 2,
+  "why": "Say what kind of error it is, and whether a retry makes sense. No parcel with this number, don't retry, ask the customer. Now Claude can do something useful.",
+  "whyNot": [
+   "Claude can't react to silence.",
+   "Looks like a normal answer: no parcels.",
+   "",
+   "Longer isn't clearer."
+  ],
+  "video": 3
+ },
+ {
+  "topic": "2.3",
+  "round": "Tools",
+  "title": "The writer who googles",
+  "question": "An assistant should polish texts. It has 24 tools, web search and file delete among them. Now it searches the web when it should be writing. First fix?",
+  "options": [
+   "Write in capitals: never search the web",
+   "Raise the limit for the output",
+   "Add one more tool, only for polishing",
+   "Give it only the tools it needs"
+  ],
+  "right": 3,
+  "why": "Give it two or three tools, not 24. A tool that isn't there can't be picked by mistake. And think of file delete. It had no business there at all.",
+  "whyNot": [
+   "A request, not a lock.",
+   "It isn't running out of space.",
+   "Now it's 25.",
+   ""
+  ],
+  "video": 3
+ },
+ {
+  "topic": "2.4",
+  "round": "Tools",
+  "title": "A password in Git",
+  "question": "Your team shares a server for Claude Code in a project file. The file is in Git. The server needs a secret token. Where does the token go?",
+  "options": [
+   "Into the file, because the repo is private",
+   "Into an environment variable that the file only names",
+   "Into CLAUDE.md",
+   "Into the tool's description"
+  ],
+  "right": 1,
+  "why": "The file holds the name, in dollar and curly brackets. Everybody's own computer holds the value. So the setup is shared, and the secret isn't.",
+  "whyNot": [
+   "Git remembers it forever, for everybody.",
+   "",
+   "That goes into every session.",
+   "Claude would read it, and could repeat it."
+  ],
+  "video": 4
+ },
+ {
+  "topic": "2.5",
+  "round": "Tools",
+  "title": "The edit that won't go through",
+  "question": "Claude Code wants to change one line. The edit is refused, because the same text appears four times in the file. What's the way forward?",
+  "options": [
+   "Delete the other three lines first",
+   "Turn off the permission checks for edits",
+   "Include more of the text around it",
+   "Switch to a bigger model"
+  ],
+  "right": 2,
+  "why": "The edit tool needs to know which one you mean. More lines around it make it unique. If all four should change, there's an option for that, too.",
+  "whyNot": [
+   "Breaks code to please a tool.",
+   "It wasn't a permission problem.",
+   "",
+   "The rule is in the tool, not the model."
+  ],
+  "video": 4
+ },
+ {
+  "topic": "3.1",
+  "round": "Claude Code",
+  "title": "900 lines of rules",
+  "question": "Your CLAUDE.md has grown to 900 lines. Claude keeps missing rules that are in there. What do you do?",
+  "options": [
+   "Shorten it, and use rule files",
+   "Repeat the important rules three times",
+   "Write all rules in capitals",
+   "Move it to your home folder"
+  ],
+  "right": 0,
+  "why": "Anthropic's docs suggest under 200 lines. Keep what everyone always needs. Move the rest into the rules folder, and let a rule load only for the files it's about.",
+  "whyNot": [
+   "",
+   "Now it's 950 lines.",
+   "If everything shouts, nothing does.",
+   "Now your team doesn't even have it."
+  ],
+  "video": 7
+ },
+ {
+  "topic": "3.2",
+  "round": "Claude Code",
+  "title": "The noisy skill",
+  "question": "You wrote a skill that reads 80 log files. It works. But afterwards, your chat is full of logs, and Claude has lost the thread. You only want the result. What do you add?",
+  "options": [
+   "A shorter description for the skill",
+   "A limit of ten log files",
+   "A compact command after every single run",
+   "Its own context for the skill"
+  ],
+  "right": 3,
+  "why": "One line in the skill's header: context, fork. The skill then works in a separate context. The logs stay there. Only the result comes back.",
+  "whyNot": [
+   "Changes when it's found, not what it leaves behind.",
+   "Then you'd miss the error.",
+   "Cleans up afterwards, and may drop what you need.",
+   ""
+  ],
+  "video": 7
+ },
+ {
+  "topic": "3.3",
+  "round": "Claude Code",
+  "title": "Is the rule broken?",
+  "question": "You made a rule for all SQL files. You ask Claude a general question about your project, and the rule isn't loaded. Later, Claude opens a SQL file, and there it is. What's going on?",
+  "options": [
+   "The rule is broken. Move it to CLAUDE.md",
+   "It works as intended",
+   "The rule needs a skill",
+   "You have to restart"
+  ],
+  "right": 1,
+  "why": "It's working. A rule with a path waits until Claude touches a matching file. Until then, it takes no space. That's the whole point of it.",
+  "whyNot": [
+   "Then it's loaded always, for everyone.",
+   "",
+   "Skills are for tasks. This is a rule for files.",
+   "It appeared without a restart."
+  ],
+  "video": 7
+ },
+ {
+  "topic": "3.4",
+  "round": "Claude Code",
+  "title": "A typo",
+  "question": "An error message says recieved. It's in one file. You know the line. Do you use plan mode?",
+  "options": [
+   "Yes, always plan",
+   "Yes, because it's production code",
+   "No, just let Claude fix it",
+   "No, open a new session first"
+  ],
+  "right": 2,
+  "why": "Just fix it. Planning helps when there are several ways to go, or many files to touch. For one word in one line, the plan is longer than the work.",
+  "whyNot": [
+   "A plan for one word.",
+   "Your tests and your review protect production.",
+   "",
+   "Nothing in this session is in the way."
+  ],
+  "video": 7
+ },
+ {
+  "topic": "3.5",
+  "round": "Claude Code",
+  "title": "What did I forget?",
+  "question": "You need a cache for product prices. You've never built one, and you're not sure what you're forgetting. What's a good first message to Claude?",
+  "options": [
+   "Build a cache, best practice",
+   "Interview me before you write any code",
+   "Show me ten caches",
+   "Write it, I'll test it later"
+  ],
+  "right": 1,
+  "why": "Let Claude ask you. How old may a price be? What if the cache is empty? You'll hear questions you hadn't thought of. And that's before the code exists.",
+  "whyNot": [
+   "Best for whom? It has to guess.",
+   "",
+   "Ten more things you can't judge.",
+   "You can't test what you didn't think of."
+  ],
+  "video": 7
+ },
+ {
+  "topic": "3.6",
+  "round": "Claude Code",
+  "title": "The same ten comments",
+  "question": "Claude reviews every pull request. After each new commit, it posts the same ten comments again. Developers have started to mute it. What do you change?",
+  "options": [
+   "Run it once a week",
+   "Limit it to three comments per run",
+   "Delete old comments by hand",
+   "Give it its earlier findings"
+  ],
+  "right": 3,
+  "why": "Each run starts fresh, so it can't know what it said before. Hand it the old findings, and ask only for new ones and open ones. That's how people keep reading.",
+  "whyNot": [
+   "Late, and still repeated.",
+   "Three repeats instead of ten.",
+   "Someone would do that every day.",
+   ""
+  ],
+  "video": 8
+ },
+ {
+  "topic": "4.1",
+  "round": "Prompts and output",
+  "title": "Flag anything suspicious",
+  "question": "A classifieds site lets Claude check adverts. The prompt says, be careful, flag anything suspicious. It flags four in ten harmless ads. What helps most?",
+  "options": [
+   "Say exactly what counts as a problem",
+   "Add the sentence: only if you're really sure",
+   "Use a lower limit for words",
+   "Check every ad twice"
+  ],
+  "right": 0,
+  "why": "Suspicious means something different to everyone. Say what to flag, asks for payment outside the site. Say what to leave alone, bad spelling. That's a rule you can check.",
+  "whyNot": [
+   "",
+   "How sure is sure? Still no rule.",
+   "Shorter answers, same mistakes.",
+   "Twice the same vague rule."
+  ],
+  "video": 8
+ },
+ {
+  "topic": "4.2",
+  "round": "Prompts and output",
+  "title": "A knob of butter",
+  "question": "An app turns recipe cards into shopping lists. A knob of butter, salt to taste, one large tin. The results are different every time. The rules are already a page long. What now?",
+  "options": [
+   "Write a second page of detailed rules",
+   "Forbid such words on the cards",
+   "Show three solved cards, with reasons",
+   "Ask for shorter lists"
+  ],
+  "right": 2,
+  "why": "Show three odd ones, solved, and say why. A knob is about 15 grams, so write 15. To taste means no amount, so leave it empty. Now Claude can judge the next odd one.",
+  "whyNot": [
+   "Longer rules, same gap.",
+   "Grandma's card won't change.",
+   "",
+   "Shorter, and just as random."
+  ],
+  "video": 9
+ },
+ {
+  "topic": "4.3",
+  "round": "Prompts and output",
+  "title": "Delivered before it was ordered",
+  "question": "A tool with a strict schema reads orders. The JSON is always valid. In some of them, the delivery date is before the order date. What's missing?",
+  "options": [
+   "A stricter schema for both dates",
+   "A check in your code",
+   "A second schema for deliveries",
+   "A longer description for each field"
+  ],
+  "right": 1,
+  "why": "Both are real dates, so the schema is happy. It looks at the shape of each field. That one must come after the other is meaning, and meaning is your code's job.",
+  "whyNot": [
+   "Strict is about the shape. The shape is fine.",
+   "",
+   "Two happy schemas.",
+   "Helps a little, guarantees nothing."
+  ],
+  "video": 9
+ },
+ {
+  "topic": "4.4",
+  "round": "Prompts and output",
+  "title": "Page four wasn't scanned",
+  "question": "Claude reads contracts. In one, the signing date is missing, because nobody scanned page four. Your code has already asked three times. What now?",
+  "options": [
+   "Ask five more times, then stop",
+   "Ask again with a clearer prompt",
+   "Use the date of the scan",
+   "Stop, and get page four"
+  ],
+  "right": 3,
+  "why": "Asking again helps when the answer is there and was read wrong. Here, it isn't there. So stop, and tell a person which page is missing.",
+  "whyNot": [
+   "Five more bills, the same missing page.",
+   "A clear question, and still no page.",
+   "A wrong date that looks right.",
+   ""
+  ],
+  "video": 9
+ },
+ {
+  "topic": "4.5",
+  "round": "Prompts and output",
+  "title": "212 failed",
+  "question": "An archive sends 5,000 articles overnight, in one batch. In the morning, 212 have failed. 40 of them were too long. What do you do?",
+  "options": [
+   "Send only the 212 again, and split the 40",
+   "Send all 5,000 again",
+   "Send the 212 again, unchanged",
+   "Drop them. It's only four percent"
+  ],
+  "right": 0,
+  "why": "Find them by their ID. Send only those again. But 40 will fail again if you change nothing. So cut those into parts first.",
+  "whyNot": [
+   "",
+   "You pay for 4,788 good ones again.",
+   "40 of them hit the same wall.",
+   "The archive would have 212 holes."
+  ],
+  "video": 9
+ },
+ {
+  "topic": "4.6",
+  "round": "Prompts and output",
+  "title": "It likes its own code",
+  "question": "Claude writes a function. In the same chat, you ask, is it correct? It says, looks good. A colleague then finds a bug in a minute. How do you get a better check?",
+  "options": [
+   "Ask the same chat, are you sure?",
+   "Ask three times, and take the majority",
+   "A fresh Claude that sees only the code",
+   "Ask for more comments in the code"
+  ],
+  "right": 2,
+  "why": "In that chat, Claude still has all its reasons for writing it this way. A fresh one has only the code. It has nothing to defend. You know that feeling from your own code.",
+  "whyNot": [
+   "The same view, with more doubt.",
+   "Three times the same view.",
+   "",
+   "Explains the bug nicely. Doesn't find it."
+  ],
+  "video": 8
+ },
+ {
+  "topic": "5.1",
+  "round": "Context and trust",
+  "title": "Thirty cities",
+  "question": "A travel assistant gets the weather for 30 cities. Each answer has 200 fields. It needs three. After city twenty, it starts mixing things up. First fix?",
+  "options": [
+   "A model with a bigger window",
+   "Cut each answer to three fields first",
+   "Only ask for one city per day",
+   "Tell Claude to ignore all the other fields"
+  ],
+  "right": 1,
+  "why": "30 times 200 is 6,000 fields, for 90 that matter. Throw the rest away before it gets in. What isn't there can't distract.",
+  "whyNot": [
+   "More room for more noise.",
+   "",
+   "Slow, and every answer is still too big.",
+   "It still has to read them, and you still pay."
+  ],
+  "video": 10
+ },
+ {
+  "topic": "5.2",
+  "round": "Context and trust",
+  "title": "I want a person",
+  "question": "A customer writes, please let me talk to a person. The assistant could solve the problem in 30 seconds. What should it do?",
+  "options": [
+   "Solve it first, then ask again",
+   "Ask why",
+   "Explain that it's faster",
+   "Hand over now"
+  ],
+  "right": 3,
+  "why": "Hand over. They asked clearly, and a clear wish counts. Send the facts along, so the person can solve it in 30 seconds.",
+  "whyNot": [
+   "Ignores what they said.",
+   "One more hurdle.",
+   "Maybe true. Still not what they asked for.",
+   ""
+  ],
+  "video": 6
+ },
+ {
+  "topic": "5.4",
+  "round": "Context and trust",
+  "title": "Before part two",
+  "question": "You're studying a big old system. Part one is done, and the chat is full of search results. In part two, several helpers should start. What do they get?",
+  "options": [
+   "The whole chat, so nothing gets lost",
+   "A one-page summary of part one",
+   "Only the new question, to stay fast",
+   "A list of all files in the project"
+  ],
+  "right": 1,
+  "why": "A summary. What we know, where it is, what's still open. The whole chat drowns them, and only the question makes them start from zero.",
+  "whyNot": [
+   "They'd drown in old searches.",
+   "",
+   "They'd search for everything again.",
+   "Names without findings."
+  ],
+  "video": 10
+ },
+ {
+  "topic": "5.5",
+  "round": "Context and trust",
+  "title": "Two hundred looks a week",
+  "question": "Claude reads 10,000 delivery notes a week. Your team can check 200. Which ones?",
+  "options": [
+   "The unsure ones, plus a few sure ones",
+   "The first 200 that come in on Monday",
+   "The 200 longest",
+   "200 that Claude is very sure about"
+  ],
+  "right": 0,
+  "why": "Look where mistakes are likely. But also pick a few where Claude was sure, from every type. Otherwise you'd never notice when sure stops being right.",
+  "whyNot": [
+   "",
+   "Monday isn't special.",
+   "Long doesn't mean wrong.",
+   "You'd miss the ones that worry you."
+  ],
+  "video": 10
+ },
+ {
+  "topic": "5.6",
+  "round": "Context and trust",
+  "title": "12 or 19 percent",
+  "question": "Two serious reports give the share of electric cars in a city. One says 12 percent. The other says 19. What goes into Claude's summary?",
+  "options": [
+   "The average, 15.5",
+   "The higher one, it's newer for sure",
+   "Both, with source and date",
+   "Neither, because the two reports disagree"
+  ],
+  "right": 2,
+  "why": "Both, and where they come from. Maybe one is from last year. Maybe one counts new cars, the other all cars. Then there's no conflict at all. An average would be a number nobody measured.",
+  "whyNot": [
+   "A number that nobody measured.",
+   "Newer? Nobody checked the date.",
+   "",
+   "You'd hide what you know."
+  ],
+  "video": 10
+ }
+]

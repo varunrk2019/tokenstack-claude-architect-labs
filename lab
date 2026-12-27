@@ -1,0 +1,6 @@
+#!/bin/sh
+# ./lab 2          run lab 2 offline, free, with replies written in advance
+# ./lab 2 --live   run lab 2 against Claude, using your API credit
+n=$(printf '%02d' "$1"); shift
+if [ -f "python/lab$n.py" ]; then exec sh python/run.sh "lab$n.py" "$@"; fi
+./mvnw -q compile exec:java -Dexec.mainClass="com.tripdesk.labs.Lab$n" -Dexec.args="$*"

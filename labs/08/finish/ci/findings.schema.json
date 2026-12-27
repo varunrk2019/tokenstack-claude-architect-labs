@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "severity", "pattern", "what", "fix"],
+        "properties": {
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
+          "pattern": { "type": "string", "description": "The kind of code that triggered this, for example boundary-check or unit-mismatch" },
+          "what": { "type": "string" },
+          "fix": { "type": "string" }
+        }
+      }
+    }
+  }
+}

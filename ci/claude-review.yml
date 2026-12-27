@@ -1,0 +1,29 @@
+name: Claude review
+on:
+  pull_request:
+
+permissions:
+  contents: read            # it can read the code, and nothing else
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          n=0
+          for file in $(git diff --name-only --diff-filter=AM "$BASE"... -- '*.java'); do
+            n=$((n+1))
+            git diff "$BASE"... -- "$file" | sh ci/review.sh "review-$n.json" "Review only $file. Look for problems inside this file."
+          done
+          [ "$n" -eq 0 ] && echo "No Java changes" && exit 0
+          git diff "$BASE"... -- '*.java' | sh ci/review.sh review-across.json "Review how the changed files work together: units, order of calls, what one expects from the other. Don't repeat problems inside a single file."
+          python3 ci/gate.py review-*.json

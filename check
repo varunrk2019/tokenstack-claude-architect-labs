@@ -1,0 +1,5 @@
+#!/bin/sh
+# ./check 2    run lab 2's tests
+n=$(printf '%02d' "$1")
+if [ -f "python/test_lab$n.py" ]; then sh python/run.sh -m unittest -q "test_lab$n" && echo "Lab $1: all checks pass."; exit; fi
+./mvnw -q test -Dtest="Lab${n}Test" -Dsurefire.failIfNoSpecifiedTests=true && echo "Lab $1: all checks pass."

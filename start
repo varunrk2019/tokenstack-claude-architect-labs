@@ -1,0 +1,5 @@
+#!/bin/sh
+# ./start 2    put lab 2's starting point in place (overwrites the lab's files)
+n=$(printf '%02d' "$1")
+if [ "$n" = 07 ]; then rm -rf .claude/rules .claude/skills .claude/hooks .claude/settings.json; fi   # lab 7 starts without them
+cp -R "labs/$n/start/." . && echo "Lab $1: starting point is in place. Files:" && (cd "labs/$n/start" && find . -type f | sed 's|^\./|  |')
