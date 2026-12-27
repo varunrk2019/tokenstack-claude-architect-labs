@@ -8,13 +8,12 @@ import org.springframework.stereotype.Component;
 public class PolicyResources {
 
     @McpResource(uri = "tripdesk://policies/refunds", name = "refund-policy",
-        description = "TripDesk's refund rules, by days before departure", mimeType = "text/markdown")
+        description = "TripDesk's refund rules, by hours before departure", mimeType = "text/markdown")
     public String refunds() {
         return """
             # Refund rules
-            - 30 days or more before departure: full refund
-            - 7 to 29 days: half
-            - Under 7 days: none
+            - 48 hours or more before departure: full refund
+            - Less than 48 hours: half
             """;
     }
 }

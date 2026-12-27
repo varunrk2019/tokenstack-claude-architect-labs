@@ -10,9 +10,8 @@ public class PolicyResources {
     public String refunds() {
         return """
             # Refund rules
-            - 30 days or more before departure: full refund
-            - 7 to 29 days: half
-            - Under 7 days: none
+            - 48 hours or more before departure: full refund
+            - Less than 48 hours: half
             """;
     }
 }
