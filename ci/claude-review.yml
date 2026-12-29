@@ -31,10 +31,11 @@ jobs:
           # Claude Code obeys a CLAUDE.md or a rule that sits near a file it reads. The pull request doesn't get to give orders.
           find change \( -name 'CLAUDE*.md' -o -name .claude \) -prune -exec rm -rf {} +
           n=0
-          for file in $(git -C change diff --name-only --diff-filter=AM "$BASE"... -- '*.java'); do
+          for file in $(git -C change diff --no-renames --name-only --diff-filter=AM "$BASE"... -- '*.java'); do
             n=$((n+1))
-            git -C change diff --text "$BASE"... -- "$file" | sh ci/review.sh "review-$n.json" "Review only change/$file. Look for problems inside this file."
+            git -C change diff --no-renames --text "$BASE"... -- "$file" | sh ci/review.sh "review-$n.json" "Review only change/$file. Look for problems inside this file."
           done
-          [ "$n" -eq 0 ] && echo "No Java changes" && exit 0
-          git -C change diff --text "$BASE"... -- '*.java' | sh ci/review.sh review-across.json "Review how the changed files work together: units, order of calls, what one expects from the other. Don't repeat problems inside a single file."
+          # No Java line changed at all, not even a deleted or renamed file: nothing to review.
+          git -C change diff --no-renames --quiet "$BASE"... -- '*.java' && echo "No Java changes" && exit 0
+          git -C change diff --no-renames --text "$BASE"... -- '*.java' | sh ci/review.sh review-across.json "Review how the changed files work together: units, order of calls, what one expects from the other. Don't repeat problems inside a single file."
           python3 ci/gate.py review-*.json

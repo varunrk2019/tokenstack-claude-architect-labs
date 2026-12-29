@@ -84,6 +84,38 @@ class PullRequest(unittest.TestCase):
         self.pipeline()
         self.assertEqual("", (self.tmp / "seen.txt.instructions").read_text())
 
+    def code_is_already_on_main(self):
+        self.git("checkout", "-q", "main")
+        (self.repo / "src").mkdir(exist_ok=True)
+        lines = "".join(f"  int fee{i}() {{ return {i}; }}\n" for i in range(60))
+        (self.repo / "src/RefundRules.java").write_text("class RefundRules {\n" + lines + "  boolean ok(int rupees) { return rupees <= 20000; }\n}\n")
+        self.git("clean", "-qfd", "src", "-e", "RefundRules.java")
+        self.commit()
+        self.git("checkout", "-q", "-B", "feature")
+
+    def test_a_renamed_file_is_still_reviewed(self):
+        self.code_is_already_on_main()
+        self.git("mv", "src/RefundRules.java", "src/Rules.java")
+        file = self.repo / "src/Rules.java"
+        file.write_text(file.read_text().replace("rupees <= 20000", "true"))
+        code, out, seen = self.pipeline()
+        self.assertEqual(1, code, out)
+        self.assertIn("return true", seen)
+
+    def test_a_deleted_file_is_still_reviewed(self):
+        self.code_is_already_on_main()
+        self.git("rm", "-q", "src/RefundRules.java")
+        code, out, seen = self.pipeline()
+        self.assertEqual(1, code, out)
+        self.assertIn("-class RefundRules", seen)
+
+    def test_a_change_without_java_passes(self):
+        self.code_is_already_on_main()
+        (self.repo / "NOTES.md").write_text("Only words.\n")
+        code, out, _ = self.pipeline()
+        self.assertEqual(0, code, out)
+        self.assertIn("No Java changes", out)
+
     def test_it_cannot_hide_the_code_from_the_reviewer(self):
         (self.repo / ".gitattributes").write_text("*.java binary\n")
         _, _, seen = self.pipeline()
