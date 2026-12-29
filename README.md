@@ -42,9 +42,14 @@ If you open this folder in Claude Code, it will ask whether you trust it. The fo
 
 The steps for each lab are in `labs/NN/LAB.md`.
 
+## Before you use this for real
+
+- **Lab 4, the MCP server:** it refuses other websites and other machines, but it has no sign-in. Add one before anyone else can reach it, or before it returns anything private.
+- **Lab 8, the reviewer:** its rules and its gate come from `main`, so a pull request can't edit them for itself. But text in a change can try to sway the reviewer, so keep a person in the decision.
+
 ## What we checked
 
-All checks pass offline on Linux with Java 21 and Python 3.13. The `--live` steps have not been run, so we show no results for them. People, bookings and prices in the labs are made up.
+All checks pass offline on Linux with Java 21 and Python 3.13. The `--live` steps, and lab 8's workflow on GitHub, have not been run, so we show no results for them. People, bookings and prices in the labs are made up.
 
 ## License
 

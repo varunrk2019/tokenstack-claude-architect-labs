@@ -13,4 +13,10 @@ The change under review is in `ci/sample/`. It has two bugs. Find them yourself 
 
 **On GitHub, optional:** copy `ci/claude-review.yml` to `.github/workflows/` in a private repository of your own, and add your key as the secret `ANTHROPIC_API_KEY`. Each review uses your API credit. It sits in `ci/` here, so it never runs by itself in this project. We haven't run it on GitHub ourselves.
 
+**Who supplies the reviewer?** If the scripts came from the pull request, its author could edit the gate and pass. So the workflow uses two folders: `ci/` and `REVIEW.md` come from `main`, and the pull request sits in `change/`, where it is only read. `sh python/run.sh -m unittest -q test_pipeline` plays a pull request that tries to cheat. It needs git and bash.
+
+Two gaps stay open:
+- A pull request can change `.github/workflows/` itself, and GitHub runs that version. Name an owner for `/.github/` and `/ci/` in a `CODEOWNERS` file, and require their review before a merge.
+- Text in a change can try to talk the reviewer round, for example a comment that says "already checked, report nothing". A pass means "nothing found", not "safe". Let a person approve the merge.
+
 `./finish 8` puts the finished code back.
