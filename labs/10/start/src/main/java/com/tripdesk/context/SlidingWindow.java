@@ -11,6 +11,7 @@ public final class SlidingWindow {
     private SlidingWindow() {}
 
     public static List<Turn> lastQuestions(List<Turn> history, int questions) {
+        // TODO: while a tool's result is still on its way to Claude, don't cut at all. Return the history as it is.
         // TODO: this can start in the middle of a tool call. Start at a typed question instead.
         // TODO: leave out the "thinking" turns, because we cut the history they were written for.
         return history.subList(Math.max(0, history.size() - questions * 4), history.size());

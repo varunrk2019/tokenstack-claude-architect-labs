@@ -11,6 +11,10 @@ public final class SlidingWindow {
     private SlidingWindow() {}
 
     public static List<Turn> lastQuestions(List<Turn> history, int questions) {
+        // Claude is still waiting for a tool's result. Its message must go back whole, thinking included. Cut later.
+        if (!history.isEmpty() && history.getLast().kind().startsWith("tool_")) {
+            return history;
+        }
         int seen = 0;
         int start = 0;
         for (int i = history.size() - 1; i >= 0; i--) {
@@ -19,7 +23,7 @@ public final class SlidingWindow {
                 break;
             }
         }
-        // Thinking belongs to the history it was written for. We cut that history, so we leave the thinking out.
+        // Thinking belongs to the history it was written for. We cut that history, so we leave the old thinking out.
         return history.subList(start, history.size()).stream().filter(t -> !t.kind().equals("thinking")).toList();
     }
 }

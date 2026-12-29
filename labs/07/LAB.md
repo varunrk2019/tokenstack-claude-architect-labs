@@ -10,4 +10,6 @@
 6. Move the recipe to `.claude/skills/new-tool/SKILL.md`.
 7. `./check 7`. All pass.
 
+The deny rule stops Claude's own file tools, and commands like `cat .env`. A script, or a search through the whole folder, can still read the file. To cover those too, turn on Claude Code's sandbox.
+
 `./finish 7` puts the finished setup back.

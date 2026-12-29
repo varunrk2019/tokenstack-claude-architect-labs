@@ -20,7 +20,8 @@ public class TripStore {
 
     private final List<Booking> bookings = List.of(
         new Booking("BK-1042", "CUST-7", "TRIP-GOA-01", "CONFIRMED", 18_500),
-        new Booking("BK-1043", "CUST-9", "TRIP-LEH-01", "PENDING", 10_000));
+        new Booking("BK-1043", "CUST-9", "TRIP-LEH-01", "PENDING", 10_000),
+        new Booking("BK-1044", "CUST-12", "TRIP-LEH-01", "CONFIRMED", 42_000));
 
     public List<Trip> search(String destination) {
         return trips.stream().filter(t -> t.destination().equalsIgnoreCase(destination)).toList();

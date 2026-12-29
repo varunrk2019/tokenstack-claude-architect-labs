@@ -38,7 +38,7 @@ public class Lab03 {
         show("one short outage", booking.run(Map.of("booking_id", "BK-1042")));
         store.failNext(9);
         show("long outage", booking.run(Map.of("booking_id", "BK-1042")));
-        show("against the rules", new RefundTool().run(Map.of("booking_id", "BK-1042", "amount_rupees", 18_500)));
+        show("against the rules", new RefundTool().run(Map.of("booking_id", "BK-1044", "amount_rupees", 42_000)));
     }
 
     static void show(String label, ToolOutcome out) {

@@ -59,7 +59,7 @@ class Lab03Test {
 
     @Test
     void aBusinessRuleIsNeverRetryable() throws Exception {
-        JsonNode e = json(new RefundTool().run(Map.of("booking_id", "BK-1042", "amount_rupees", 18_500)));
+        JsonNode e = json(new RefundTool().run(Map.of("booking_id", "BK-1044", "amount_rupees", 42_000)));
         assertThat(e.get("errorCategory").asText()).isEqualTo("BUSINESS");
         assertThat(e.get("isRetryable").asBoolean()).isFalse();
     }

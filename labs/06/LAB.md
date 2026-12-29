@@ -9,5 +9,7 @@
 5. In `python/lab06.py`, make a guard that fails block the refund.
 6. `./check 6`. All pass. Then run `./lab 6`, `./lab 6 --crash` and `./lab 6 --sessions`.
 
+The hook guards this agent only. In a real system the payment service checks the same limit, because other programs can call it too.
+
 The assistant's lines are written in advance. It gives in on purpose, so you can test your rules.
 `./finish 6` puts the finished code back.

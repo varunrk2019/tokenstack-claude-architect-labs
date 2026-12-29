@@ -23,8 +23,11 @@ class Lab10Test {
     }
 
     @Test
-    void thinkingIsLeftOutWhenTheHistoryIsCut() {
-        assertTrue(SlidingWindow.lastQuestions(Lab10.longChat(), 3).stream().noneMatch(t -> t.kind().equals("thinking")));
+    void oldThinkingIsLeftOutButNothingIsCutDuringAToolCall() {
+        List<Turn> chat = Lab10.longChat();
+        assertTrue(SlidingWindow.lastQuestions(chat, 3).stream().noneMatch(t -> t.kind().equals("thinking")));
+        List<Turn> waiting = chat.subList(0, chat.size() - 1);   // the last tool result is in, the answer isn't
+        assertEquals(waiting, SlidingWindow.lastQuestions(waiting, 3));
     }
 
     @Test
